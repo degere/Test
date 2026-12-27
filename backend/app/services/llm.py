@@ -8,8 +8,8 @@ from app.core.config import get_settings
 settings = get_settings()
 _client = genai.Client(api_key=settings.GEMINI_API_KEY)
 
-EMBEDDING_MODEL = "text-embedding-004"
-GENERATION_MODEL = "gemini-2.5-flash"
+EMBEDDING_MODEL = "gemini-embedding-001"
+GENERATION_MODEL = "gemini-3.5-flash-lite"
 
 
 def embed_texts(texts: list[str]) -> list[list[float]]:

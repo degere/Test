@@ -1,3 +1,4 @@
+import logging
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile, status
@@ -73,7 +74,8 @@ async def upload_document(
         ip = request.client.host if request.client else None
         db.add(AuditLog(user_id=user_id, action="upload_doc", resource_id=doc.id, ip_address=ip, status="success"))
         await db.commit()
-    except Exception:
+    except Exception as exc:
+        logging.exception("Error al procesar documento: %s", exc)
         await db.rollback()
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
